@@ -16,7 +16,7 @@ gpgcheck=0
 gpgkey=http://rpms.adiscon.com/RPM-GPG-KEY-Adiscon
 protect=1
 
-添加后 yum install rsyslog rsyslog-kafka.x86_64即可完成安装。
+添加 yum install rsyslog rsyslog-kafka.x86_64 即可完成安装。
 
 
 二、配置环境 
@@ -58,6 +58,7 @@ if $inputname == "imudp"then {
 #input(type="imfile" Tag="wdxtub" File="/data/nginx/logs/kanzhun_admin_access.log" Ruleset="kafka")
 #*.* @localhost:5514
 
+测试 ：rsyslogd -N1 -f  /etc/rsyslog.d/syslog-kakfa.conf   
 
 三、客户端配置
 vim /etc/rsyslog.conf 
